@@ -9,10 +9,11 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from PIL import Image
 from PIL.ExifTags import TAGS
+from dotenv import load_dotenv
 
 
 app = Flask(__name__)
-app.secret_key = 'supaki236mn'
+app.secret_key = os.getenv('SECRET_KEY')
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
