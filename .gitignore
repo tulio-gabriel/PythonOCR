@@ -1,0 +1,10 @@
+assets/*
+static/extracted_text.pdf
+img
+uploads/*
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.pyo
+*.pyd

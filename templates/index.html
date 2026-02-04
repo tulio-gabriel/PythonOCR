@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>OCR Python App</title>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="title">OCR Python App</h1>
+      <h3 class="subtitle">Extract text from images</h3>
+    </header>
+
+    <div class="container">
+      <form
+        class="form"
+        action="/extract_text"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <label for="image">Select an image:</label>
+        <input
+          class="input_file"
+          type="file"
+          id="image"
+          name="image"
+          accept="image/*"
+          required
+        />
+        <button class="button_file" type="submit">
+          Upload and Extract Text
+        </button>
+      </form>
+
+      {% if resultado %}
+      <div class="div_show">
+        <h2 class="subtitle2">Texto extraído:</h2>
+        <textarea rows="10" cols="80">{{ resultado }}</textarea>
+        <a href="/download_pdf" download><img class="img_icon" src="{{ url_for('static', filename='pdf.png') }}" alt="pdf icon"></a>
+      </div>
+      {% endif %}
+    </div>
+
+    <footer class="footer">
+      <p>&copy; 2026. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>
